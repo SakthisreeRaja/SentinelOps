@@ -80,80 +80,39 @@ public class TelemetryEvent {
         return id;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
     public String getProducerEventId() {
         return producerEventId;
-    }
-
-    public void setProducerEventId(String producerEventId) {
-        this.producerEventId = producerEventId;
     }
 
     public UUID getServiceId() {
         return serviceId;
     }
 
-    public void setServiceId(UUID serviceId) {
-        this.serviceId = serviceId;
-    }
-
     public Instant getOccuredAt() {
         return occuredAt;
-    }
-
-    public void setOccuredAt(Instant occuredAt) {
-        this.occuredAt = occuredAt;
     }
 
     public Instant getReceivedAt() {
         return receivedAt;
     }
 
-    public void setReceivedAt(Instant receivedAt) {
-        this.receivedAt = receivedAt;
-    }
-
     public String getEventType() {
         return eventType;
-    }
-
-    public void setEventType(String eventType) {
-        this.eventType = eventType;
     }
 
     public String getTraceId() {
         return traceId;
     }
 
-    public void setTraceId(String traceId) {
-        this.traceId = traceId;
-    }
-
     public String getCorrelationId() {
         return correlationId;
-    }
-
-    public void setCorrelationId(String correlationId) {
-        this.correlationId = correlationId;
     }
 
     public Map<String, Object> getPayload() {
         return payload;
     }
 
-    public void setPayload(Map<String, Object> payload) {
-        this.payload = payload;
-    }
-
     public String getSchemaVersion() {
         return schemaVersion;
     }
-
-    public void setSchemaVersion(String schemaVersion) {
-        this.schemaVersion = schemaVersion;
-    }
-
 }
