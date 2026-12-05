@@ -2,10 +2,12 @@ package com.sakthi.aiops.sentinelops.serviceregistry.service;
 
 import com.sakthi.aiops.sentinelops.serviceregistry.entity.ServiceDefinition;
 import com.sakthi.aiops.sentinelops.serviceregistry.repository.ServiceDefinitionRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
+@Service
 public class ServiceRegistryService {
 
     private final ServiceDefinitionRepository serviceDefinitionRepository;
@@ -14,7 +16,7 @@ public class ServiceRegistryService {
         this.serviceDefinitionRepository = serviceDefinitionRepository;
     }
 
-    public ServiceDefinition registerServic(
+    public ServiceDefinition registerService(
             UUID organisationId,
             String name,
             String criticality,

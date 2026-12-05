@@ -1,0 +1,26 @@
+[1mdiff --git a/SentinelOps-backend/src/main/java/com/sakthi/aiops/sentinelops/serviceregistry/service/ServiceRegistryService.java b/SentinelOps-backend/src/main/java/com/sakthi/aiops/sentinelops/serviceregistry/service/ServiceRegistryService.java[m
+[1mindex 93b88f8..5801d50 100644[m
+[1m--- a/SentinelOps-backend/src/main/java/com/sakthi/aiops/sentinelops/serviceregistry/service/ServiceRegistryService.java[m
+[1m+++ b/SentinelOps-backend/src/main/java/com/sakthi/aiops/sentinelops/serviceregistry/service/ServiceRegistryService.java[m
+[36m@@ -2,10 +2,12 @@[m [mpackage com.sakthi.aiops.sentinelops.serviceregistry.service;[m
+ [m
+ import com.sakthi.aiops.sentinelops.serviceregistry.entity.ServiceDefinition;[m
+ import com.sakthi.aiops.sentinelops.serviceregistry.repository.ServiceDefinitionRepository;[m
+[32m+[m[32mimport org.springframework.stereotype.Service;[m
+ [m
+ import java.util.List;[m
+ import java.util.UUID;[m
+ [m
+[32m+[m[32m@Service[m
+ public class ServiceRegistryService {[m
+ [m
+     private final ServiceDefinitionRepository serviceDefinitionRepository;[m
+[36m@@ -14,7 +16,7 @@[m [mpublic class ServiceRegistryService {[m
+         this.serviceDefinitionRepository = serviceDefinitionRepository;[m
+     }[m
+ [m
+[31m-    public ServiceDefinition registerServic([m
+[32m+[m[32m    public ServiceDefinition registerService([m
+             UUID organisationId,[m
+             String name,[m
+             String criticality,[m
