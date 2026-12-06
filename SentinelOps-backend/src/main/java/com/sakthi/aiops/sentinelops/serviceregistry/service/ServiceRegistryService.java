@@ -1,6 +1,7 @@
 package com.sakthi.aiops.sentinelops.serviceregistry.service;
 
 import com.sakthi.aiops.sentinelops.serviceregistry.entity.ServiceDefinition;
+import com.sakthi.aiops.sentinelops.serviceregistry.enums.Criticality;
 import com.sakthi.aiops.sentinelops.serviceregistry.repository.ServiceDefinitionRepository;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +20,7 @@ public class ServiceRegistryService {
     public ServiceDefinition registerService(
             UUID organisationId,
             String name,
-            String criticality,
+            Criticality criticality,
             String  owner
     ){
         if(serviceDefinitionRepository.existsByOrganisationIdAndName(
@@ -36,8 +37,8 @@ public class ServiceRegistryService {
         return serviceDefinitionRepository.save(serviceDefinition);
     }
 
-    public List<ServiceDefinition> getAllServices(UUID orgaisationId){
-        return serviceDefinitionRepository.findByOrganisationId(orgaisationId);
+    public List<ServiceDefinition> getAllServices(UUID organisationId){
+        return serviceDefinitionRepository.findByOrganisationId(organisationId);
     }
 
     public ServiceDefinition getService(

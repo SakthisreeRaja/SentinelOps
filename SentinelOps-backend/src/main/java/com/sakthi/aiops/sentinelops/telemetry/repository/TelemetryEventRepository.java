@@ -7,5 +7,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.UUID;
 
 public interface TelemetryEventRepository extends JpaRepository<TelemetryEvent, UUID> {
-    Optional<TelemetryEvent> findByProducerEventId(String producerEventId);
+    Optional<TelemetryEvent> findByOrganisationIdAndProducerEventId(
+            UUID organisationId,
+            String producerEventId
+    );
+    boolean existsByOrganisationIdAndProducerEventId(
+            UUID organisationId,
+            String producerEventId
+    );
 }

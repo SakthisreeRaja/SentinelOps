@@ -68,6 +68,20 @@
             <artifactId>springboot4-dotenv</artifactId>
             <version>5.1.0</version>
         </dependency>
+
+
+        <!-- Flyway migration support -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
+        </dependency>
+
+        <!-- Flyway PostgreSQL database support -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>

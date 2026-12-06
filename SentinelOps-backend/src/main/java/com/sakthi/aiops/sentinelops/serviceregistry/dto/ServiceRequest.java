@@ -12,6 +12,6 @@ public record ServiceRequest(
         @NotNull(message = "Criticality is required")
         Criticality criticality,
         @NotBlank(message = "Owner is required")
-        @Size(max = 100, message = "Owner cannot exceed 100 characters")
+        @Size(max = 100, message = "Owner cannot exceed hundred characters")
         String owner
 ){}

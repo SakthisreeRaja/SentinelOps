@@ -8,5 +8,5 @@ public record ServiceResponse(
         String name,
         Criticality criticality,
         String owner,
-        boolean enablled
+        boolean enabled
 ){}

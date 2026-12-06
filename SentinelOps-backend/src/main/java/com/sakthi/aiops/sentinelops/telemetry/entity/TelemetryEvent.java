@@ -1,7 +1,7 @@
 package com.sakthi.aiops.sentinelops.telemetry.entity;
 
+import com.sakthi.aiops.sentinelops.telemetry.enums.EventType;
 import jakarta.persistence.*;
-import org.hibernate.annotations.JdbcType;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -14,8 +14,22 @@ import java.util.UUID;
         name = "telemetry_events",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name = "uk_telemetry_producer_event",
-                        columnNames = {"producer_event_id"}
+                        name = "uk_org_producer_event",
+                        columnNames = {"organisation_id","producer_event_id"}
+                )
+        },
+        indexes = {
+                @Index(
+                        name = "idx_telemetry_org_service_type_time",
+                        columnList = "organisation_id, service_id, event_type, occurred_at"
+                ),
+                @Index(
+                        name = "idx_telemetry_org_trace",
+                        columnList = "organisation_id, trace_id"
+                ),
+                @Index(
+                        name = "idx_telemetry_org_correlation",
+                        columnList = "organisation_id, correlation_id"
                 )
         }
 )
@@ -25,32 +39,36 @@ public class TelemetryEvent {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "producer_event_id", nullable = false, updatable = false)
+    @Column(name = "producer_event_id", nullable = false, updatable = false, length = 100)
     private String producerEventId;
 
     @Column(name = "service_id", nullable = false)
     private UUID serviceId;
 
-    @Column(name = "occured_at", nullable = false)
-    private Instant occuredAt;
+    @Column(name = "occurred_at", nullable = false)
+    private Instant occurredAt;
 
     @Column(name = "received_at", nullable = false, updatable = false)
     private Instant receivedAt;
 
-    @Column(name = "event_type", nullable = false)
-    private String eventType;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "event_type", nullable = false, length = 20)
+    private EventType eventType;
 
-    @Column(name = "trace_id", nullable = false)
+    @Column(name = "organisation_id", nullable = false)
+    private UUID organisationId;
+
+    @Column(name = "trace_id", length = 100)
     private String traceId;
 
-    @Column(name = "corelation_id", nullable = false)
+    @Column(name = "correlation_id", length = 100)
     private String correlationId;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "payload", nullable = false, columnDefinition = "jsonb")
     private Map<String, Object> payload;
 
-    @Column(name = "schema_version", nullable = false)
+    @Column(name = "schema_version", nullable = false, length = 30)
     private String schemaVersion;
 
     protected TelemetryEvent(){}
@@ -58,8 +76,9 @@ public class TelemetryEvent {
     public TelemetryEvent(
             String producerEventId,
             UUID serviceId,
+            UUID organisationId,
             Instant occurredAt,
-            String eventType,
+            EventType eventType,
             String traceId,
             String correlationId,
             Map<String, Object> payload,
@@ -67,13 +86,14 @@ public class TelemetryEvent {
     ){
         this.producerEventId = producerEventId;
         this.serviceId = serviceId;
-        this.occuredAt = occurredAt;
+        this.occurredAt = occurredAt;
         this.eventType = eventType;
         this.traceId = traceId;
         this.correlationId = correlationId;
         this.payload = payload;
         this.schemaVersion = schemaVersion;
         this.receivedAt = Instant.now();
+        this.organisationId = organisationId;
     }
 
     public UUID getId() {
@@ -88,15 +108,19 @@ public class TelemetryEvent {
         return serviceId;
     }
 
-    public Instant getOccuredAt() {
-        return occuredAt;
+    public UUID getOrganisationId(){
+        return organisationId;
+    }
+
+    public Instant getOccurredAt() {
+        return occurredAt;
     }
 
     public Instant getReceivedAt() {
         return receivedAt;
     }
 
-    public String getEventType() {
+    public EventType getEventType() {
         return eventType;
     }
 

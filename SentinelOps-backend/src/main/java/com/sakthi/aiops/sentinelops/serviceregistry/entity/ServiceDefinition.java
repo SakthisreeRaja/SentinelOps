@@ -1,5 +1,6 @@
 package com.sakthi.aiops.sentinelops.serviceregistry.entity;
 
+import com.sakthi.aiops.sentinelops.serviceregistry.enums.Criticality;
 import jakarta.persistence.*;
 
 import java.util.UUID;
@@ -25,14 +26,15 @@ public class ServiceDefinition {
     @Column(name = "organisation_id", nullable = false)
     private UUID organisationId;
 
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    @Column(name = "criticality", nullable = false)
-    private String criticality;
-
-    @Column(name = "owner", nullable = false)
+    @Column(name = "owner", nullable = false, length = 100)
     private String owner;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "criticality", nullable = false)
+    private Criticality criticality;
 
     @Column(name = "enabled", nullable = false)
     private boolean enabled;
@@ -42,7 +44,7 @@ public class ServiceDefinition {
     public ServiceDefinition(
             UUID organisationId,
             String name,
-            String criticality,
+            Criticality criticality,
             String owner
     ){
         this.organisationId = organisationId;
@@ -59,8 +61,12 @@ public class ServiceDefinition {
         return owner;
     }
 
-    public String getCriticality() {
+    public Criticality getCriticality() {
         return criticality;
+    }
+
+    public UUID getId() {
+        return id;
     }
 
     public String getName() {
